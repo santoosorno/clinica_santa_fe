@@ -1,0 +1,12 @@
+@startuml
+package "Backend" {
+  package "Routes" { [routes.js] }
+  package "Controllers" { [usersController.js] [reservationsController.js] }
+  package "Services" { [authService.js] [dbService.js] }
+  package "Models" { [User] [Patient] [Appointment] }
+}
+package "Frontend" {
+  [pages/] 
+  [components/]
+}
+@enduml

@@ -1,0 +1,17 @@
+@startuml
+package "Front-end" {
+  [Web (Vercel)] as Frontend
+}
+package "Back-end" {
+  [API REST (Node.js/Express)] as API
+  [Auth Service] as Auth
+  [Reservations Service] as Res
+  [DB Connector] as DBConn
+}
+database "MySQL/MariaDB" as DB
+Frontend --> API : HTTP(S) calls (JSON)
+API --> Auth : authenticate / authorize
+API --> Res : manage reservations
+API --> DBConn : query / proc calls
+DBConn --> DB : Stored procedures / triggers
+@enduml

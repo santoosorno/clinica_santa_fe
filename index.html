@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clínica Santa Fe - Reserva de Citas</title>
+  <meta name="description" content="Sitio de la Clínica Santa Fe — reserva de citas médicas, contacto y servicios." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">Clínica <span>Santa Fe</span></h1>
+      <nav class="nav">
+        <a href="#servicios">Servicios</a>
+        <a href="#reservar">Reservar</a>
+        <a href="#contacto">Contacto</a>
+        <button id="btn-login" class="btn small">Iniciar sesión</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <h2>Atención médica confiable</h2>
+        <p>Reserva tu cita en línea de forma rápida y segura.</p>
+        <div class="hero-actions">
+          <a href="#reservar" class="btn">Reservar cita</a>
+          <button id="btn-demo-login" class="btn outline">Entrar demo</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="container servicios">
+      <h3>Servicios destacados</h3>
+      <div class="grid">
+        <div class="card"><h4>Consulta general</h4><p>Atención primaria y diagnóstico.</p></div>
+        <div class="card"><h4>Pediatría</h4><p>Cuidado especializado para niños.</p></div>
+        <div class="card"><h4>Laboratorio</h4><p>Pruebas rápidas y confiables.</p></div>
+      </div>
+    </section>
+
+    <section id="reservar" class="container reservar">
+      <h3>Reservar cita</h3>
+      <div id="login-required" class="login-required" style="display:none;margin-bottom:12px;padding:10px;border:1px solid #ffdede;background:#fff7f7;border-radius:8px;"><strong>Debes iniciar sesión para reservar una cita.</strong> <button id="open-login-from-warning" class="btn small" style="margin-left:8px">Iniciar sesión</button></div><form id="reserve-form" class="form">
+        <label>Nombre<input type="text" name="name" required></label>
+        <label>Teléfono<input type="tel" name="phone" required></label>
+        <label>Fecha y hora<input type="datetime-local" name="datetime" required></label>
+        <label>Servicio
+          <select name="service">
+            <option>Consulta general</option>
+            <option>Pediatría</option>
+            <option>Laboratorio</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Enviar</button>
+          <button type="button" id="view-reservas" class="btn outline">Ver reservas</button>
+        </div>
+      </form>
+      <div id="reservas-list" class="reservas-list" aria-live="polite"></div>
+    </section>
+
+    <section id="contacto" class="container contacto">
+      <h3>Contacto</h3>
+      <p>Tel: +505 8708-7586 · Email: contacto@clinicasantafe.example</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Clínica Santa Fe — Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="close-login" aria-label="Cerrar">&times;</button>
+      <h4 id="modal-title">Iniciar sesión</h4>
+<div style="padding:8px; background:#eef6ff; border:1px solid #c6ddff; border-radius:6px; margin-bottom:10px; text-align:center;">
+  <strong>Usuario demo:</strong> demo <br>
+  <strong>Contraseña:</strong> 1234
+</div>
+
+      <form id="login-form" class="form">
+        <label>Usuario<input type="text" name="user" required></label>
+        <label>Contraseña<input type="password" name="pass" required></label>
+        <div class="form-actions">
+          <button type="submit" class="btn">Entrar</button>
+        </div>
+        <p class="small">Este es un demo local. Las credenciales se guardan en tu navegador (localStorage).</p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

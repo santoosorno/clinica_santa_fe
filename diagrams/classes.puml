@@ -1,0 +1,9 @@
+@startuml
+class User { +id : int +username : string +password_hash : string +role_id : int }
+class Patient { +id:int +full_name:string +phone:string +email:string +birthdate:date }
+class Doctor { +id:int +full_name:string +specialty:string }
+class Appointment { +id:int +patient_id:int +doctor_id:int +service_id:int +appointment_datetime:datetime +status:string }
+User "1" -- "0..*" Appointment : crea/reserva >
+Patient "1" -- "0..*" Appointment
+Doctor "1" -- "0..*" Appointment
+@enduml
